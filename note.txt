@@ -1,0 +1,14 @@
+بستن و باز کردن پروژه:
+هیچ دستور Migration لازم نیست
+
+تغییر Entity یا ساختار جدول:
+Add-Migration
+Update-Database
+
+انتقال پروژه به سیستم جدید یا حذف شدن دیتابیس:
+Update-Database
+
+ساخت کامل دیتابیس از ابتدا:
+Drop-Database
+Add-Migration
+Update-Database
