@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -125,11 +126,38 @@ namespace View
         {
             DataGridViewRow? selectedRow = dgvPerson.CurrentRow;
 
-            if (selectedRow.DataBoundItem is PostUpdatedPersonDto person)
+            if (selectedRow == null)
             {
+                Debug.WriteLine("هیچ ردیفی انتخاب نشده است.");
+                return;
+            }
+
+
+            // اطلاعات عمومی ردیف
+            Debug.WriteLine($"Row Index: {selectedRow.Index}");
+            Debug.WriteLine($"DataBoundItem Type: {selectedRow.DataBoundItem?.GetType().FullName ?? "null"}");
+
+            // چاپ تمام سلول‌های ردیف
+            Debug.WriteLine("----- Cells -----");
+
+            foreach (DataGridViewCell cell in selectedRow.Cells)
+            {
+
+                string columnName = dgvPerson.Columns[cell.ColumnIndex].Name;
+                object? value = cell.Value;
+
+                Debug.WriteLine(
+                    $"{columnName} = {value ?? "null"} | Type = {value?.GetType().Name ?? "null"}"
+                );
+            }
+
+
+            if (selectedRow.DataBoundItem is GetPersonDto person)
+            {
+                MessageBox.Show("aaaaaaaaaaaaaa");
                 int searchedPersonId = Convert.ToInt32(selectedRow.Cells[0].Value);
 
-                var postUpdatedPersonDto = new PostUpdatedPersonDto()
+                var postUpdatedPersonDto = new GetPersonDto()
                 {
                     Id = searchedPersonId,
                     FirstName = txtFName.Text,
