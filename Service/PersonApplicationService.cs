@@ -66,7 +66,7 @@ namespace Service
             }
         }
 
-        public void Update(PostUpdatedPersonDto postUpdatedPersonDto)
+        public void Update(GetPersonDto postUpdatedPersonDto)
         {
             var person = new Person()
             {
