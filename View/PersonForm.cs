@@ -132,29 +132,8 @@ namespace View
                 return;
             }
 
-
-            // اطلاعات عمومی ردیف
-            Debug.WriteLine($"Row Index: {selectedRow.Index}");
-            Debug.WriteLine($"DataBoundItem Type: {selectedRow.DataBoundItem?.GetType().FullName ?? "null"}");
-
-            // چاپ تمام سلول‌های ردیف
-            Debug.WriteLine("----- Cells -----");
-
-            foreach (DataGridViewCell cell in selectedRow.Cells)
-            {
-
-                string columnName = dgvPerson.Columns[cell.ColumnIndex].Name;
-                object? value = cell.Value;
-
-                Debug.WriteLine(
-                    $"{columnName} = {value ?? "null"} | Type = {value?.GetType().Name ?? "null"}"
-                );
-            }
-
-
             if (selectedRow.DataBoundItem is GetPersonDto person)
             {
-                MessageBox.Show("aaaaaaaaaaaaaa");
                 int searchedPersonId = Convert.ToInt32(selectedRow.Cells[0].Value);
 
                 var postUpdatedPersonDto = new GetPersonDto()
